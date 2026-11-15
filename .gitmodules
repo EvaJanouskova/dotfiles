@@ -1,4 +1,4 @@
 [submodule "root/src/tig-colors-neonwolf"]
 	path = root/src/tig-colors-neonwolf
-	# url = https://codeberg.org/h3xx/tig-colors-neonwolf
-	url = https://codeberg.org/liskin/tig-colors-neonwolf
+	url = https://codeberg.org/h3xx/tig-colors-neonwolf
+	# url = https://codeberg.org/liskin/tig-colors-neonwolf
