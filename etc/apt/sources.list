@@ -6,6 +6,9 @@ deb https://deb.debian.org/debian-security stable-security main contrib non-free
 deb-src https://deb.debian.org/debian-security stable-security main contrib non-free non-free-firmware
 deb https://deb.debian.org/debian-debug stable-debug main contrib non-free non-free-firmware
 
+deb https://deb.debian.org/debian stable-backports main contrib non-free non-free-firmware
+deb-src https://deb.debian.org/debian stable-backports main contrib non-free non-free-firmware
+
 deb https://deb.debian.org/debian testing main contrib non-free non-free-firmware
 deb-src https://deb.debian.org/debian testing main contrib non-free non-free-firmware
 deb https://deb.debian.org/debian-security testing-security main contrib non-free non-free-firmware
