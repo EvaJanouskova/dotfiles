@@ -59,3 +59,29 @@ SUBDIRS_EXCLUDE :=
 SUBDIRS := $(shell git-dotfiles ls-files | sed -n -e 's|/Makefile$$||p')
 all: $(filter-out $(SUBDIRS_EXCLUDE),$(SUBDIRS))
 $(foreach subdir,$(SUBDIRS),$(eval $(call SUBDIR_TEMPLATE,$(subdir))))
+
+define newline
+
+
+endef
+
+define DPKG_DIVERT
+	dpkg-divert --add --local --rename --divert $(1).disabled $(1)
+endef
+
+define DPKG_DIVERSIONS
+$(strip
+	/etc/apt/apt.conf.d/20packagekit
+	/etc/xdg/autostart/org.gnome.Software.desktop
+	/usr/share/dbus-1/system-services/org.freedesktop.PackageKit.service
+	/usr/share/dbus-1/services/org.freedesktop.PackageKit.service
+	/usr/share/dbus-1/services/org.gnome.Software.service
+	/usr/share/applications/org.gnome.Software.desktop
+)
+endef
+
+.PHONY: dpkg-divert
+all: dpkg-divert
+## setup dpkg diversions
+dpkg-divert:
+	$(foreach file,$(DPKG_DIVERSIONS),$(call DPKG_DIVERT,$(file))$(newline))
